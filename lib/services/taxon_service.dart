@@ -26,7 +26,7 @@ class TaxonService {
   Future<List<Taxon>> fetchTaxa({
     String? query,
     int? taxonId,
-    int perPage = 100,
+    int perPage = 200,
     bool onlyIndonesian = true,
   }) async {
     final uri = Uri.https(_host, '/v1/taxa', {
