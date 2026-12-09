@@ -45,4 +45,35 @@ void main() {
     expect(p.status, LoadStatus.error);
     expect(p.errorMessage, contains('Server'));
   });
+
+    test('selectCategory(Burung) mengirim taxon_id=3', () async {
+    late Uri dipakai;
+    final p = TaxonProvider(
+      service: TaxonService(
+        client: MockClient((req) async {
+          dipakai = req.url;
+          return http.Response(satuData, 200);
+        }),
+      ),
+    );
+    await p.selectCategory(1);
+    expect(dipakai.queryParameters['taxon_id'], '3');
+    expect(p.categoryIndex, 1);
+  });
+
+  test('search mengirim q dan mengosongkan pilihan chip', () async {
+    late Uri dipakai;
+    final p = TaxonProvider(
+      service: TaxonService(
+        client: MockClient((req) async {
+          dipakai = req.url;
+          return http.Response(satuData, 200);
+        }),
+      ),
+    );
+    await p.search('kutilang');
+    expect(dipakai.queryParameters['q'], 'kutilang');
+    expect(p.categoryIndex, -1);
+    expect(p.searchText, 'kutilang');
+  });
 }

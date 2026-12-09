@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../models/explore_category.dart';
 import '../models/taxon.dart';
 import '../services/taxon_service.dart';
 
@@ -16,11 +19,14 @@ class TaxonProvider extends ChangeNotifier {
   bool _hasMore = false;
   bool _loadingMore = false;
 
-  // filter aktif, disimpan agar "coba lagi" dan "muat lebih banyak" konsisten
+  // filter aktif
   String _query = '';
   int? _taxonId;
+  int _categoryIndex = 0; // -1 = sedang mencari (tidak ada chip terpilih)
+  String _searchText = '';
   int _page = 0;
-  int _requestId = 0; // penanda permintaan terbaru
+  int _requestId = 0;
+  Timer? _debounce;
   bool _disposed = false;
 
   List<Taxon> get items => _items;
@@ -28,8 +34,34 @@ class TaxonProvider extends ChangeNotifier {
   String get errorMessage => _errorMessage;
   bool get hasMore => _hasMore;
   bool get loadingMore => _loadingMore;
+  int get categoryIndex => _categoryIndex;
+  String get searchText => _searchText;
 
-  /// Muat ulang dari halaman 1 dengan filter tertentu.
+  /// Pilih chip kategori: kosongkan pencarian, muat ulang.
+  Future<void> selectCategory(int index) {
+    _debounce?.cancel();
+    _categoryIndex = index;
+    _searchText = '';
+    final c = kCategories[index];
+    return load(query: c.query, taxonId: c.taxonId);
+  }
+
+  /// Cari ke seluruh database. Teks kosong = kembali ke "Semua".
+  Future<void> search(String text) {
+    _debounce?.cancel();
+    final q = text.trim();
+    if (q.isEmpty) return selectCategory(0);
+    _categoryIndex = -1;
+    _searchText = q;
+    return load(query: q);
+  }
+
+  /// Dipanggil setiap huruf diketik; pencarian jalan 500 ms setelah berhenti.
+  void onSearchChanged(String text) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () => search(text));
+  }
+
   Future<void> load({String? query, int? taxonId}) async {
     _query = query ?? '';
     _taxonId = taxonId;
@@ -42,7 +74,7 @@ class TaxonProvider extends ChangeNotifier {
 
     try {
       final result = await _fetchNext();
-      if (myRequest != _requestId) return; // sudah ada permintaan yang lebih baru
+      if (myRequest != _requestId) return;
       _items = result.items;
       _hasMore = result.hasMore;
       _status = _items.isEmpty ? LoadStatus.empty : LoadStatus.data;
@@ -54,7 +86,6 @@ class TaxonProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Dipakai tombol "Coba lagi": ulangi dengan filter yang sama.
   Future<void> reload() => load(query: _query, taxonId: _taxonId);
 
   Future<void> loadMore() async {
@@ -69,14 +100,12 @@ class TaxonProvider extends ChangeNotifier {
       _items = [..._items, ...result.items];
       _hasMore = result.hasMore;
     } on ApiException {
-      // gagal muat tambahan: data lama tetap tampil, tombol tetap ada
+      // gagal muat tambahan: data lama tetap tampil
     }
     _loadingMore = false;
     notifyListeners();
   }
 
-  /// Ambil halaman berikutnya. Karena data difilter (hanya yang bernama
-  /// Indonesia), satu halaman bisa kosong, jadi coba maksimal 3 halaman.
   Future<TaxaPage> _fetchNext() async {
     late TaxaPage result;
     var tries = 0;
@@ -100,6 +129,7 @@ class TaxonProvider extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _debounce?.cancel();
     super.dispose();
   }
 }

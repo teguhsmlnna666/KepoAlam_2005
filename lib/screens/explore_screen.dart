@@ -1,12 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../models/explore_category.dart';
 import '../providers/taxon_provider.dart';
 import '../widgets/error_view.dart';
 import '../widgets/taxon_card.dart';
 
-class ExploreScreen extends StatelessWidget {
+class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
+
+  @override
+  State<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +47,75 @@ class ExploreScreen extends StatelessWidget {
             ],
           ),
         ),
+        _buildSearchField(context, scheme),
+        const SizedBox(height: 12),
+        _buildChips(context, provider, scheme),
+        const SizedBox(height: 12),
         Expanded(child: _buildBody(context, provider)),
       ],
+    );
+  }
+
+  Widget _buildSearchField(BuildContext context, ColorScheme scheme) {
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(24),
+          borderSide: BorderSide(color: color),
+        );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextField(
+        controller: _controller,
+        textInputAction: TextInputAction.search,
+        onChanged: context.read<TaxonProvider>().onSearchChanged,
+        onSubmitted: context.read<TaxonProvider>().search,
+        decoration: InputDecoration(
+          hintText: 'Cari burung, bunga, ikan...',
+          prefixIcon: const Icon(Icons.search),
+          filled: true,
+          fillColor: Theme.of(context).cardTheme.color,
+          contentPadding: const EdgeInsets.symmetric(vertical: 0),
+          enabledBorder: border(scheme.outline),
+          focusedBorder: border(scheme.primary),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildChips(
+    BuildContext context,
+    TaxonProvider provider,
+    ColorScheme scheme,
+  ) {
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        itemCount: kCategories.length,
+        separatorBuilder: (context, index) => const SizedBox(width: 8),
+        itemBuilder: (context, i) {
+          final selected = provider.categoryIndex == i;
+          return ChoiceChip(
+            label: Text(kCategories[i].label),
+            selected: selected,
+            showCheckmark: false,
+            shape: const StadiumBorder(),
+            side: BorderSide(color: selected ? scheme.primary : scheme.outline),
+            backgroundColor: scheme.secondary,
+            selectedColor: scheme.primary,
+            labelStyle: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: selected ? scheme.onPrimary : scheme.onSecondary,
+            ),
+            onSelected: (_) {
+              FocusScope.of(context).unfocus();
+              _controller.clear();
+              context.read<TaxonProvider>().selectCategory(i);
+            },
+          );
+        },
+      ),
     );
   }
 
@@ -48,7 +129,13 @@ class ExploreScreen extends StatelessWidget {
           onRetry: provider.reload,
         );
       case LoadStatus.empty:
-        return const Center(child: Text('Belum ada data.'));
+        return Center(
+          child: Text(
+            provider.searchText.isEmpty
+                ? 'Belum ada data.'
+                : 'Tidak ada hasil untuk "${provider.searchText}".',
+          ),
+        );
       case LoadStatus.data:
         return CustomScrollView(
           slivers: [
