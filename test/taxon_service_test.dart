@@ -33,15 +33,15 @@ void main() {
       }),
     );
     final hasil = await service.fetchTaxa(query: 'burung');
-    expect(hasil.length, 1);
-    expect(hasil.first.displayName, 'Kutilang');
+    expect(hasil.items.length, 1);
+    expect(hasil.items.first.displayName, 'Kutilang');
   });
 
   test('hasil kosong menghasilkan list kosong', () async {
     final service = TaxonService(
       client: MockClient((_) async => http.Response('{"results": []}', 200)),
     );
-    expect(await service.fetchTaxa(query: 'xyz'), isEmpty);
+    expect((await service.fetchTaxa(query: 'xyz')).items, isEmpty);
   });
 
   test('status bukan 200 melempar ApiException', () async {

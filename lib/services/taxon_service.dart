@@ -14,18 +14,26 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
+/// Hasil satu halaman: daftar spesies dan info apakah masih ada halaman lain.
+class TaxaPage {
+  final List<Taxon> items;
+  final bool hasMore;
+
+  TaxaPage({required this.items, required this.hasMore});
+}
+
 class TaxonService {
   static const String _host = 'api.inaturalist.org';
   static const Duration _timeout = Duration(seconds: 10);
 
   final http.Client _client;
 
-  /// [client] bisa diganti saat pengujian (MockClient).
   TaxonService({http.Client? client}) : _client = client ?? http.Client();
 
-  Future<List<Taxon>> fetchTaxa({
+  Future<TaxaPage> fetchTaxa({
     String? query,
     int? taxonId,
+    int page = 1,
     int perPage = 200,
     bool onlyIndonesian = true,
   }) async {
@@ -33,6 +41,7 @@ class TaxonService {
       'rank': 'species',
       'locale': 'id',
       'per_page': '$perPage',
+      'page': '$page',
       if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
       if (taxonId != null) 'taxon_id': '$taxonId',
     });
@@ -47,14 +56,16 @@ class TaxonService {
       }
 
       final body = jsonDecode(utf8.decode(response.bodyBytes));
-      final results = (body['results'] as List<dynamic>)
+      var items = (body['results'] as List<dynamic>)
           .map((e) => Taxon.fromJson(e as Map<String, dynamic>))
           .toList();
 
       if (onlyIndonesian) {
-        return results.where((t) => t.commonName != null).toList();
+        items = items.where((t) => t.commonName != null).toList();
       }
-      return results;
+
+      final total = (body['total_results'] as num?)?.toInt() ?? 0;
+      return TaxaPage(items: items, hasMore: page * perPage < total);
     } on TimeoutException {
       throw ApiException('Koneksi terlalu lama. Coba lagi.');
     } on ApiException {

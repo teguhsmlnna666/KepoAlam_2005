@@ -1,28 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../models/taxon.dart';
-import '../services/taxon_service.dart';
+import '../providers/taxon_provider.dart';
+import '../widgets/error_view.dart';
 import '../widgets/taxon_card.dart';
 
-class ExploreScreen extends StatefulWidget {
+class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
 
   @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
-}
-
-class _ExploreScreenState extends State<ExploreScreen> {
-  final TaxonService _service = TaxonService();
-  late Future<List<Taxon>> _future;
-
-  @override
-  void initState() {
-    super.initState();
-    _future = _service.fetchTaxa();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<TaxonProvider>();
     final scheme = Theme.of(context).colorScheme;
 
     return Column(
@@ -45,35 +33,54 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ],
           ),
         ),
-        Expanded(
-          child: FutureBuilder<List<Taxon>>(
-            future: _future,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (snapshot.hasError) {
-                return Center(child: Text('${snapshot.error}'));
-              }
-              final data = snapshot.data ?? [];
-              if (data.isEmpty) {
-                return const Center(child: Text('Belum ada data.'));
-              }
-              return GridView.builder(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+        Expanded(child: _buildBody(context, provider)),
+      ],
+    );
+  }
+
+  Widget _buildBody(BuildContext context, TaxonProvider provider) {
+    switch (provider.status) {
+      case LoadStatus.loading:
+        return const Center(child: CircularProgressIndicator());
+      case LoadStatus.error:
+        return ErrorView(
+          message: provider.errorMessage,
+          onRetry: provider.reload,
+        );
+      case LoadStatus.empty:
+        return const Center(child: Text('Belum ada data.'));
+      case LoadStatus.data:
+        return CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+              sliver: SliverGrid.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 14,
                   crossAxisSpacing: 14,
                   childAspectRatio: 0.74,
                 ),
-                itemCount: data.length,
-                itemBuilder: (context, index) => TaxonCard(taxon: data[index]),
-              );
-            },
-          ),
-        ),
-      ],
-    );
+                itemCount: provider.items.length,
+                itemBuilder: (context, index) =>
+                    TaxonCard(taxon: provider.items[index]),
+              ),
+            ),
+            if (provider.hasMore)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: provider.loadingMore
+                      ? const Center(child: CircularProgressIndicator())
+                      : OutlinedButton(
+                          onPressed: provider.loadMore,
+                          child: const Text('Muat lebih banyak'),
+                        ),
+                ),
+              ),
+            const SliverToBoxAdapter(child: SizedBox(height: 20)),
+          ],
+        );
+    }
   }
 }
