@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../models/explore_category.dart';
 import '../providers/taxon_provider.dart';
 import '../widgets/error_view.dart';
 import '../widgets/taxon_card.dart';
+import 'detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -149,8 +149,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   childAspectRatio: 0.74,
                 ),
                 itemCount: provider.items.length,
-                itemBuilder: (context, index) =>
-                    TaxonCard(taxon: provider.items[index]),
+                itemBuilder: (context, index) {
+                  final taxon = provider.items[index];
+                  return TaxonCard(
+                    taxon: taxon,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DetailScreen(taxon: taxon),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
             if (provider.hasMore)

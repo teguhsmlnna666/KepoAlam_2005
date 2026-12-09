@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../models/taxon.dart';
+import 'taxon_image.dart';
 
 class TaxonCard extends StatelessWidget {
   final Taxon taxon;
   final VoidCallback? onTap;
 
   const TaxonCard({super.key, required this.taxon, this.onTap});
-
-  static const double _photoHeight = 120;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +20,10 @@ class TaxonCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildPhoto(context),
+            Hero(
+              tag: 'taxon-${taxon.id}',
+              child: TaxonImage(url: taxon.photoUrl, height: 120),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
               child: Column(
@@ -72,45 +74,6 @@ class TaxonCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildPhoto(BuildContext context) {
-    final url = taxon.photoUrl;
-    if (url == null) {
-      return _placeholder(context, Icons.eco_outlined);
-    }
-
-    return Image.network(
-      url,
-      height: _photoHeight,
-      width: double.infinity,
-      fit: BoxFit.cover,
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child; // sudah selesai dimuat
-        final total = progress.expectedTotalBytes;
-        return SizedBox(
-          height: _photoHeight,
-          child: Center(
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              value: total == null ? null : progress.cumulativeBytesLoaded / total,
-            ),
-          ),
-        );
-      },
-      errorBuilder: (context, error, stackTrace) =>
-          _placeholder(context, Icons.broken_image_outlined),
-    );
-  }
-
-  Widget _placeholder(BuildContext context, IconData icon) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      height: _photoHeight,
-      width: double.infinity,
-      color: scheme.primaryContainer,
-      child: Icon(icon, size: 36, color: scheme.onPrimaryContainer),
     );
   }
 }
