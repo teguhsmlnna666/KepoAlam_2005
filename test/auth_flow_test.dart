@@ -6,7 +6,12 @@ import 'package:kepoalam_2005/services/auth_service.dart';
 import 'fakes.dart';
 
 Future<void> bukaAplikasi(WidgetTester tester) async {
-  await tester.pumpWidget(KepoAlamApp(authService: FakeAuthService()));
+  await tester.pumpWidget(
+    KepoAlamApp(
+      authService: FakeAuthService(),
+      journalStore: MemoryJournalStore(),
+    ),
+  );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));
 }

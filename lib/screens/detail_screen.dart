@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/taxon.dart';
 import '../widgets/taxon_image.dart';
+import 'package:provider/provider.dart';
+import '../providers/journal_provider.dart';
 
 class DetailScreen extends StatelessWidget {
   final Taxon taxon; // diterima lewat constructor
@@ -38,6 +40,8 @@ class DetailScreen extends StatelessWidget {
     final wiki = taxon.wikipediaUrl;
     final englishName = taxon.englishName;
     final jumlahSpesies = taxon.completeSpeciesCount;
+    final journal = context.watch<JournalProvider>();
+    final saved = journal.isSaved(taxon.id);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -167,15 +171,21 @@ class DetailScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 52,
                       child: FilledButton(
-                        onPressed: () {
-                          // disambungkan ke SQLite di commit 11
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Fitur jurnal menyusul.'),
-                            ),
-                          );
-                        },
-                        child: const Text('Simpan ke jurnal'),
+                        onPressed: saved
+                            ? null
+                            : () async {
+                                final messenger = ScaffoldMessenger.of(context);
+                                final jurnal = context.read<JournalProvider>();
+                                await jurnal.add(taxon);
+                                messenger.showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Disimpan ke jurnal.'),
+                                  ),
+                                );
+                              },
+                        child: Text(
+                          saved ? 'Sudah ada di jurnal' : 'Simpan ke jurnal',
+                        ),
                       ),
                     ),
                     if (taxon.photoUrl != null) ...[

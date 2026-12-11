@@ -8,6 +8,8 @@ import 'screens/auth_gate.dart';
 import 'screens/register_screen.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
+import 'data/journal_database.dart';
+import 'providers/journal_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,10 +18,11 @@ Future<void> main() async {
 }
 
 class KepoAlamApp extends StatelessWidget {
-  /// Diisi FakeAuthService saat pengujian; null = pakai Firebase sungguhan.
+  /// Diisi objek tiruan saat pengujian; null = pakai yang sungguhan.
   final AuthService? authService;
+  final JournalStore? journalStore;
 
-  const KepoAlamApp({super.key, this.authService});
+  const KepoAlamApp({super.key, this.authService, this.journalStore});
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +32,12 @@ class KepoAlamApp extends StatelessWidget {
           create: (_) => authService ?? FirebaseAuthService(),
         ),
         ChangeNotifierProvider(create: (_) => TaxonProvider()..load()),
+        ChangeNotifierProvider(
+          create: (context) => JournalProvider(
+            journalStore ?? JournalDatabase(),
+            context.read<AuthService>(),
+          ),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

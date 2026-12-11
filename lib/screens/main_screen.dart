@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+
 import 'explore_screen.dart';
 import 'journal_screen.dart';
 import 'profile_screen.dart';
+
+import 'package:provider/provider.dart';
+
+import '../providers/journal_provider.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -26,6 +31,15 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // setelah frame pertama, supaya tidak memanggil notifyListeners saat build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<JournalProvider>().load();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(child: _pages[_selectedIndex]),
@@ -34,8 +48,14 @@ class _MainScreenState extends State<MainScreen> {
         onDestinationSelected: _onItemTapped,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.search), label: 'Jelajah'),
-          NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Jurnal'),
-          NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profil'),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            label: 'Jurnal',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            label: 'Profil',
+          ),
         ],
       ),
     );
