@@ -23,7 +23,14 @@ const Map<String, String> _kategoriId = {
   'Animalia': 'Hewan',
 };
 
+const List<String> _bulanId = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+];
+
 String rankLabel(String rank) => _rankId[rank] ?? rank;
 
 String kategoriLabel(String? iconicTaxonName) =>
     _kategoriId[iconicTaxonName] ?? (iconicTaxonName ?? 'Lainnya');
+
+String tanggalId(DateTime d) => '${d.day} ${_bulanId[d.month - 1]} ${d.year}';    
