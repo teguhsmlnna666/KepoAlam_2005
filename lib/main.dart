@@ -1,20 +1,35 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'screens/main_screen.dart';
-import 'theme/app_theme.dart';
 import 'package:provider/provider.dart';
-import 'providers/taxon_provider.dart';
 
-void main() {
+import 'firebase_options.dart';
+import 'providers/taxon_provider.dart';
+import 'screens/auth_gate.dart';
+import 'screens/register_screen.dart';
+import 'services/auth_service.dart';
+import 'theme/app_theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const KepoAlamApp());
 }
 
 class KepoAlamApp extends StatelessWidget {
-  const KepoAlamApp({super.key});
+  /// Diisi FakeAuthService saat pengujian; null = pakai Firebase sungguhan.
+  final AuthService? authService;
 
-    @override
+  const KepoAlamApp({super.key, this.authService});
+
+  @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => TaxonProvider()..load(),
+    return MultiProvider(
+      providers: [
+        Provider<AuthService>(
+          create: (_) => authService ?? FirebaseAuthService(),
+        ),
+        ChangeNotifierProvider(create: (_) => TaxonProvider()..load()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'KepoAlam 2005',
@@ -23,7 +38,8 @@ class KepoAlamApp extends StatelessWidget {
         themeMode: ThemeMode.system,
         initialRoute: '/',
         routes: {
-          '/': (context) => const MainScreen(),
+          '/': (context) => const AuthGate(),
+          '/register': (context) => const RegisterScreen(),
         },
       ),
     );

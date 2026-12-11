@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "125717068285",
+    "project_id": "kepoalam-2005",
+    "storage_bucket": "kepoalam-2005.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125717068285:android:551fe479e6939d6e0f8194",
+        "android_client_info": {
+          "package_name": "dev.appmob.teguh.kepoalam_2005"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQ2_x4SCoDXJRXaHXUK99ufsTh-eGbbgw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
