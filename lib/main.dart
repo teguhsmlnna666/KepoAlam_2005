@@ -10,7 +10,7 @@ import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 import 'data/journal_database.dart';
 import 'providers/journal_provider.dart';
-
+import 'providers/theme_provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -38,18 +38,20 @@ class KepoAlamApp extends StatelessWidget {
             context.read<AuthService>(),
           ),
         ),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()..load()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'KepoAlam 2005',
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.system,
-        initialRoute: '/',
-        routes: {
-          '/': (context) => const AuthGate(),
-          '/register': (context) => const RegisterScreen(),
-        },
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) => MaterialApp(
+          title: 'KepoAlam 2005',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeProvider.mode, // dulu: ThemeMode.system
+          initialRoute: '/',
+          routes: {
+            '/': (context) => const AuthGate(),
+            '/register': (context) => const RegisterScreen(),
+          },
+        ),
       ),
     );
   }

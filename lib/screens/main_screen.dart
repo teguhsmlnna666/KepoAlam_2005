@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'explore_screen.dart';
 import 'journal_screen.dart';
-import 'profile_screen.dart';
+import 'settings_screen.dart';
 
 import 'package:provider/provider.dart';
 
@@ -21,7 +21,7 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> _pages = const [
     ExploreScreen(),
     JournalScreen(),
-    ProfileScreen(),
+    SettingsScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -53,8 +53,8 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Jurnal',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            label: 'Profil',
+            icon: Icon(Icons.settings_outlined),
+            label: 'Pengaturan',
           ),
         ],
       ),
