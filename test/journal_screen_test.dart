@@ -81,4 +81,19 @@ void main() {
     expect(find.text('Kutilang'), findsNothing);
     expect(find.textContaining('Jurnalmu masih kosong'), findsOneWidget);
   });
+
+  testWidgets('Geser ke kiri meminta konfirmasi lalu menghapus', (tester) async {
+    await buka(tester, isi: true);
+
+    await tester.drag(find.byType(Dismissible), const Offset(-600, 0));
+    await tunggu(tester);
+
+    expect(find.text('Hapus dari jurnal?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Hapus'));
+    await tunggu(tester);
+    await tunggu(tester); // menunggu animasi geser dan menyusut selesai
+
+    expect(find.text('Kutilang'), findsNothing);
+    expect(find.textContaining('Jurnalmu masih kosong'), findsOneWidget);
+  });
 }

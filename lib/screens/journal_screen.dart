@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/journal_entry.dart';
 import '../providers/journal_provider.dart';
 import '../widgets/journal_card.dart';
-
+import '../widgets/fade_slide_in.dart';
 class JournalScreen extends StatelessWidget {
   const JournalScreen({super.key});
 
@@ -17,8 +17,7 @@ class JournalScreen extends StatelessWidget {
     if (note != null) await journal.updateNote(entry.id!, note);
   }
 
-  Future<void> _confirmDelete(BuildContext context, JournalEntry entry) async {
-    final journal = context.read<JournalProvider>();
+  Future<bool> _askDelete(BuildContext context, JournalEntry entry) async {
     final yes = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -36,7 +35,12 @@ class JournalScreen extends StatelessWidget {
         ],
       ),
     );
-    if (yes == true) await journal.remove(entry.id!);
+    return yes == true;
+  }
+
+  Future<void> _confirmDelete(BuildContext context, JournalEntry entry) async {
+    final journal = context.read<JournalProvider>(); // dibaca sebelum await
+    if (await _askDelete(context, entry)) await journal.remove(entry.id!);
   }
 
   @override
@@ -95,10 +99,30 @@ class JournalScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final entry = entries[index];
-                    return JournalCard(
-                      entry: entry,
-                      onEdit: () => _editNote(context, entry),
-                      onDelete: () => _confirmDelete(context, entry),
+                    return FadeSlideIn(
+                      key: ValueKey('anim-${entry.id}'),
+                      index: index,
+                      child: Dismissible(
+                        key: ValueKey('hapus-${entry.id}'),
+                        direction: DismissDirection.endToStart, // hanya geser ke kiri
+                        confirmDismiss: (_) => _askDelete(context, entry),
+                        onDismissed: (_) =>
+                            context.read<JournalProvider>().remove(entry.id!),
+                        background: Container(
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.only(right: 24),
+                          decoration: BoxDecoration(
+                            color: scheme.error,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(Icons.delete_outline, color: scheme.onError),
+                        ),
+                        child: JournalCard(
+                          entry: entry,
+                          onEdit: () => _editNote(context, entry),
+                          onDelete: () => _confirmDelete(context, entry),
+                        ),
+                      ),
                     );
                   },
                 ),

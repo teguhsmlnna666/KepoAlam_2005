@@ -34,8 +34,9 @@ class JournalProvider extends ChangeNotifier {
   }
 
   Future<void> remove(int id) async {
+    _entries.removeWhere((e) => e.id == id); // tampilan langsung berubah
+    notifyListeners();
     await _store.delete(id);
-    await load();
   }
 
   Future<void> updateNote(int id, String note) async {
