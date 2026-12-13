@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/auth_form.dart';
+import '../widgets/app_logo.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -12,9 +13,15 @@ class LoginScreen extends StatelessWidget {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(28),
-            child: AuthForm(
-              isRegister: false,
-              onSwitchMode: () => Navigator.pushNamed(context, '/register'),
+            child: Column(
+              children: [
+                const AppLogo(size: 88),
+                const SizedBox(height: 16),
+                AuthForm(
+                  isRegister: false,
+                  onSwitchMode: () => Navigator.pushNamed(context, '/register'),
+                ),
+              ],
             ),
           ),
         ),

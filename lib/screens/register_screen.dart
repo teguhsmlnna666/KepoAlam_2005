@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/app_logo.dart';
 import '../widgets/auth_form.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -13,11 +14,17 @@ class RegisterScreen extends StatelessWidget {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(28),
-            child: AuthForm(
-              isRegister: true,
-              onSwitchMode: () => Navigator.pop(context),
-              onSuccess: () =>
-                  Navigator.of(context).popUntil((route) => route.isFirst),
+            child: Column(
+              children: [
+                const AppLogo(size: 88),
+                const SizedBox(height: 16),
+                AuthForm(
+                  isRegister: true,
+                  onSwitchMode: () => Navigator.pop(context),
+                  onSuccess: () =>
+                      Navigator.of(context).popUntil((route) => route.isFirst),
+                ),
+              ],
             ),
           ),
         ),

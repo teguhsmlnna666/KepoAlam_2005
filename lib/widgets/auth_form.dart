@@ -84,18 +84,6 @@ class _AuthFormState extends State<AuthForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(
-                color: scheme.primary,
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: Icon(Icons.eco, size: 46, color: scheme.onPrimary),
-            ),
-          ),
-          const SizedBox(height: 12),
           Text(
             'KepoAlam',
             textAlign: TextAlign.center,
