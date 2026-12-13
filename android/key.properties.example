@@ -1,0 +1,4 @@
+storePassword=ISI_PASSWORD
+keyPassword=ISI_PASSWORD
+keyAlias=kepoalam
+storeFile=C:/path/ke/kepoalam-release.jks
