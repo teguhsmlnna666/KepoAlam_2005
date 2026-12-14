@@ -46,6 +46,7 @@ class AppTheme {
   static ThemeData _build(ColorScheme scheme, {required Color cardColor}) {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Poppins',
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       cardTheme: CardThemeData(
