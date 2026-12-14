@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/taxon.dart';
 import 'taxon_image.dart';
 
+/// Kartu satu spesies.
 class TaxonCard extends StatelessWidget {
   final Taxon taxon;
   final VoidCallback? onTap;

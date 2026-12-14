@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-/// Kontrak autentikasi. Widget hanya mengenal kontrak ini, sehingga
-/// tes bisa memakai FakeAuthService tanpa Firebase.
+/// Kontrak masuk dan daftar akun; widget hanya mengenal kontrak ini.
 abstract interface class AuthService {
-  /// Email user setiap status login berubah (null = belum login).
   Stream<String?> authStateChanges();
 
   String? get currentEmail;
@@ -14,7 +12,7 @@ abstract interface class AuthService {
   Future<void> signOut();
 }
 
-/// Error dengan pesan yang siap ditampilkan ke pengguna.
+/// Error masuk atau daftar dengan pesan siap tampil.
 class AuthException implements Exception {
   AuthException(this.message);
 
@@ -24,7 +22,7 @@ class AuthException implements Exception {
   String toString() => message;
 }
 
-/// Kode error Firebase -> pesan bahasa Indonesia.
+/// Mengubah kode error Firebase menjadi pesan Indonesia.
 String authMessageFor(String code) => switch (code) {
       'invalid-email' => 'Format email tidak valid.',
       'user-disabled' => 'Akun ini dinonaktifkan.',
@@ -41,6 +39,7 @@ String authMessageFor(String code) => switch (code) {
       _ => 'Terjadi kesalahan ($code).',
     };
 
+/// Masuk dan daftar akun memakai Firebase.
 class FirebaseAuthService implements AuthService {
   FirebaseAuthService([FirebaseAuth? auth])
       : _auth = auth ?? FirebaseAuth.instance;

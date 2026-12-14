@@ -6,15 +6,18 @@ import '../widgets/taxon_image.dart';
 import 'package:provider/provider.dart';
 import '../providers/journal_provider.dart';
 
+/// Halaman detail satu spesies.
 class DetailScreen extends StatelessWidget {
   final Taxon taxon; // diterima lewat constructor
 
   const DetailScreen({super.key, required this.taxon});
 
+  /// Menulis angka dengan titik ribuan.
   static String _angka(int n) => n
       .toString()
       .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
 
+  /// Membuka tautan Wikipedia.
   Future<void> _bukaWikipedia(BuildContext context, String url) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
@@ -210,6 +213,7 @@ class DetailScreen extends StatelessWidget {
   }
 }
 
+/// Label kecil berwarna.
 class _Label extends StatelessWidget {
   final String text;
   final Color background;
@@ -237,6 +241,7 @@ class _Label extends StatelessWidget {
   }
 }
 
+/// Kartu angka statistik.
 class _StatCard extends StatelessWidget {
   final String value;
   final String label;

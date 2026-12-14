@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Mengatur tema terang dan gelap.
 class ThemeProvider extends ChangeNotifier {
-  /// Kunci shared_preferences (dicatat di laporan).
   static const keyDarkMode = 'dark_mode';
 
   ThemeMode _mode = ThemeMode.system;
@@ -10,7 +10,7 @@ class ThemeProvider extends ChangeNotifier {
 
   ThemeMode get mode => _mode;
 
-  /// Membaca pilihan tersimpan. Jika belum pernah dipilih, ikut sistem.
+  /// Membaca pilihan tema yang tersimpan.
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -24,6 +24,7 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengganti tema dan menyimpannya.
   Future<void> setDark(bool value) async {
     _mode = value ? ThemeMode.dark : ThemeMode.light;
     _notify(); // tampilan berubah dulu, penyimpanan menyusul

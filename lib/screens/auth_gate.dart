@@ -6,8 +6,6 @@ import 'login_screen.dart';
 import 'main_screen.dart';
 
 /// Menentukan halaman pertama berdasarkan status login.
-/// Tidak ada Navigator.push: saat status berubah, StreamBuilder
-/// membangun ulang dan menampilkan halaman yang sesuai.
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 

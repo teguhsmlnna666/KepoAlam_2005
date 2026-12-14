@@ -1,5 +1,6 @@
 import '../utils/label_id.dart';
 
+/// Data satu spesies dari iNaturalist.
 class Taxon {
   final int id;
   final String name; // nama ilmiah
@@ -29,13 +30,13 @@ class Taxon {
     this.extinct = false,
   });
 
-  /// Nama yang tampil di kartu: nama Indonesia, kalau tidak ada nama ilmiah.
   String get displayName => commonName ?? name;
 
   String get rankText => rankLabel(rank);
 
   String get kategoriText => kategoriLabel(iconicTaxonName);
 
+  /// Membuat spesies dari data API.
   factory Taxon.fromJson(Map<String, dynamic> json) {
     final photo = json['default_photo'] as Map<String, dynamic>?;
     final wiki = json['wikipedia_url'] as String?;

@@ -6,8 +6,10 @@ import '../models/explore_category.dart';
 import '../models/taxon.dart';
 import '../services/taxon_service.dart';
 
+/// Keadaan pemuatan data.
 enum LoadStatus { loading, data, empty, error }
 
+/// Mengatur daftar spesies di halaman Jelajah.
 class TaxonProvider extends ChangeNotifier {
   final TaxonService _service;
 
@@ -19,7 +21,6 @@ class TaxonProvider extends ChangeNotifier {
   bool _hasMore = false;
   bool _loadingMore = false;
 
-  // filter aktif
   String _query = '';
   int? _taxonId;
   int _categoryIndex = 0; // -1 = sedang mencari (tidak ada chip terpilih)
@@ -37,7 +38,7 @@ class TaxonProvider extends ChangeNotifier {
   int get categoryIndex => _categoryIndex;
   String get searchText => _searchText;
 
-  /// Pilih chip kategori: kosongkan pencarian, muat ulang.
+  /// Memilih kategori.
   Future<void> selectCategory(int index) {
     _debounce?.cancel();
     _categoryIndex = index;
@@ -46,7 +47,7 @@ class TaxonProvider extends ChangeNotifier {
     return load(query: c.query, taxonId: c.taxonId);
   }
 
-  /// Cari ke seluruh database. Teks kosong = kembali ke "Semua".
+  /// Mencari spesies.
   Future<void> search(String text) {
     _debounce?.cancel();
     final q = text.trim();
@@ -56,12 +57,13 @@ class TaxonProvider extends ChangeNotifier {
     return load(query: q);
   }
 
-  /// Dipanggil setiap huruf diketik; pencarian jalan 500 ms setelah berhenti.
+  /// Mencari otomatis setelah pengguna berhenti mengetik.
   void onSearchChanged(String text) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () => search(text));
   }
 
+  /// Memuat daftar spesies dari awal.
   Future<void> load({String? query, int? taxonId}) async {
     _query = query ?? '';
     _taxonId = taxonId;
@@ -86,8 +88,10 @@ class TaxonProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Memuat ulang daftar spesies.
   Future<void> reload() => load(query: _query, taxonId: _taxonId);
 
+  /// Memuat spesies tambahan.
   Future<void> loadMore() async {
     if (!_hasMore || _loadingMore) return;
     _loadingMore = true;
@@ -106,6 +110,7 @@ class TaxonProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Mengambil halaman berikutnya dari server.
   Future<TaxaPage> _fetchNext() async {
     late TaxaPage result;
     var tries = 0;

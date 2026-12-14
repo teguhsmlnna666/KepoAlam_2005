@@ -4,6 +4,7 @@ import '../models/journal_entry.dart';
 import '../utils/label_id.dart';
 import 'taxon_image.dart';
 
+/// Kartu satu jurnal.
 class JournalCard extends StatelessWidget {
   final JournalEntry entry;
   final VoidCallback onEdit;

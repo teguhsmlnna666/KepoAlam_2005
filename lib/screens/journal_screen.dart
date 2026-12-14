@@ -5,9 +5,12 @@ import '../models/journal_entry.dart';
 import '../providers/journal_provider.dart';
 import '../widgets/journal_card.dart';
 import '../widgets/fade_slide_in.dart';
+
+/// Halaman Jurnal.
 class JournalScreen extends StatelessWidget {
   const JournalScreen({super.key});
 
+  /// Mengubah catatan jurnal.
   Future<void> _editNote(BuildContext context, JournalEntry entry) async {
     final journal = context.read<JournalProvider>(); // dibaca sebelum await
     final note = await showDialog<String>(
@@ -17,6 +20,7 @@ class JournalScreen extends StatelessWidget {
     if (note != null) await journal.updateNote(entry.id!, note);
   }
 
+  /// Menanyakan konfirmasi hapus.
   Future<bool> _askDelete(BuildContext context, JournalEntry entry) async {
     final yes = await showDialog<bool>(
       context: context,
@@ -38,6 +42,7 @@ class JournalScreen extends StatelessWidget {
     return yes == true;
   }
 
+  /// Menghapus jurnal setelah dikonfirmasi.
   Future<void> _confirmDelete(BuildContext context, JournalEntry entry) async {
     final journal = context.read<JournalProvider>(); // dibaca sebelum await
     if (await _askDelete(context, entry)) await journal.remove(entry.id!);
@@ -132,8 +137,7 @@ class JournalScreen extends StatelessWidget {
   }
 }
 
-/// Dialog edit catatan. Dibuat sebagai widget sendiri agar controller-nya
-/// bisa di-dispose dengan benar.
+/// Dialog untuk mengisi catatan.
 class _NoteDialog extends StatefulWidget {
   final JournalEntry entry;
 

@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/taxon.dart';
 
-/// Error yang pesannya aman ditampilkan langsung ke pengguna.
+/// Error dari server dengan pesan siap tampil.
 class ApiException implements Exception {
   final String message;
   ApiException(this.message);
@@ -14,7 +14,7 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Hasil satu halaman: daftar spesies dan info apakah masih ada halaman lain.
+/// Hasil satu halaman daftar spesies.
 class TaxaPage {
   final List<Taxon> items;
   final bool hasMore;
@@ -22,6 +22,7 @@ class TaxaPage {
   TaxaPage({required this.items, required this.hasMore});
 }
 
+/// Mengambil data spesies dari iNaturalist.
 class TaxonService {
   static const String _host = 'api.inaturalist.org';
   static const Duration _timeout = Duration(seconds: 10);
@@ -30,6 +31,7 @@ class TaxonService {
 
   TaxonService({http.Client? client}) : _client = client ?? http.Client();
 
+  /// Mengambil satu halaman daftar spesies.
   Future<TaxaPage> fetchTaxa({
     String? query,
     int? taxonId,

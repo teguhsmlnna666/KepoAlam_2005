@@ -16,13 +16,14 @@ final taxon = Taxon(
   observationsCount: 10,
 );
 
+/// Menunggu animasi selesai.
 Future<void> tunggu(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-/// Membuka JournalScreen; [isi] = apakah jurnal sudah berisi satu spesies.
+/// Membuka halaman Jurnal untuk tes.
 Future<void> buka(WidgetTester tester, {required bool isi}) async {
   final provider = JournalProvider(
     MemoryJournalStore(),

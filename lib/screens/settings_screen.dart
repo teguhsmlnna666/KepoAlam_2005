@@ -5,6 +5,7 @@ import '../providers/journal_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/auth_service.dart';
 
+/// Halaman Pengaturan.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 

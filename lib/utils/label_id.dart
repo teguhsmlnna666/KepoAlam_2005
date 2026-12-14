@@ -28,9 +28,12 @@ const List<String> _bulanId = [
   'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
 ];
 
+/// Menerjemahkan tingkat takson ke bahasa Indonesia.
 String rankLabel(String rank) => _rankId[rank] ?? rank;
 
+/// Menerjemahkan nama kategori ke bahasa Indonesia.
 String kategoriLabel(String? iconicTaxonName) =>
     _kategoriId[iconicTaxonName] ?? (iconicTaxonName ?? 'Lainnya');
 
+/// Mengubah tanggal menjadi tulisan, misalnya 11 Des 2026.
 String tanggalId(DateTime d) => '${d.day} ${_bulanId[d.month - 1]} ${d.year}';    

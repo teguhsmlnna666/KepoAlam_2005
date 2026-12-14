@@ -11,14 +11,16 @@ import 'theme/app_theme.dart';
 import 'data/journal_database.dart';
 import 'providers/journal_provider.dart';
 import 'providers/theme_provider.dart';
+
+/// Titik awal aplikasi.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const KepoAlamApp());
 }
 
+/// Widget utama yang membungkus seluruh aplikasi.
 class KepoAlamApp extends StatelessWidget {
-  /// Diisi objek tiruan saat pengujian; null = pakai yang sungguhan.
   final AuthService? authService;
   final JournalStore? journalStore;
 
@@ -45,7 +47,7 @@ class KepoAlamApp extends StatelessWidget {
           title: 'KepoAlam 2005',
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: themeProvider.mode, // dulu: ThemeMode.system
+          themeMode: themeProvider.mode,
           initialRoute: '/',
           routes: {
             '/': (context) => const AuthGate(),

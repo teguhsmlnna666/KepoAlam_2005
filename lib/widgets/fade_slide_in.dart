@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Animasi masuk: pudar + naik sedikit. Item di urutan belakang
-/// sedikit lebih lambat sehingga muncul berurutan.
+/// Animasi muncul perlahan dari bawah.
 class FadeSlideIn extends StatelessWidget {
   final int index;
   final Widget child;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Warna dan gaya tampilan aplikasi.
 class AppTheme {
   static final ThemeData light = _build(
     const ColorScheme(
@@ -41,6 +42,7 @@ class AppTheme {
     cardColor: Color(0xFF2D3A2E),
   );
 
+  /// Menyusun tema dari warna yang dipilih.
   static ThemeData _build(ColorScheme scheme, {required Color cardColor}) {
     return ThemeData(
       useMaterial3: true,

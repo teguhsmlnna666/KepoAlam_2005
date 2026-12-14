@@ -5,6 +5,7 @@ import '../models/journal_entry.dart';
 import '../models/taxon.dart';
 import '../services/auth_service.dart';
 
+/// Mengatur daftar jurnal milik pengguna.
 class JournalProvider extends ChangeNotifier {
   JournalProvider(this._store, this._auth);
 
@@ -16,16 +17,17 @@ class JournalProvider extends ChangeNotifier {
 
   List<JournalEntry> get entries => _entries;
 
-  /// Dipakai UI tanpa await: cukup membaca daftar di memori.
+  /// Mengecek apakah spesies sudah ada di jurnal.
   bool isSaved(int taxonId) => _entries.any((e) => e.taxonId == taxonId);
 
-  /// Muat jurnal milik pengguna yang sedang login.
+  /// Memuat jurnal pengguna yang sedang masuk.
   Future<void> load() async {
     final uid = _auth.currentUid;
     _entries = uid == null ? [] : await _store.getAll(uid);
     notifyListeners();
   }
 
+  /// Menyimpan spesies ke jurnal.
   Future<void> add(Taxon taxon) async {
     final uid = _auth.currentUid;
     if (uid == null) return;
@@ -33,12 +35,14 @@ class JournalProvider extends ChangeNotifier {
     await load();
   }
 
+  /// Menghapus jurnal.
   Future<void> remove(int id) async {
     _entries.removeWhere((e) => e.id == id); // tampilan langsung berubah
     notifyListeners();
     await _store.delete(id);
   }
 
+  /// Mengubah catatan jurnal.
   Future<void> updateNote(int id, String note) async {
     await _store.updateNote(id, note);
     await load();

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/auth_form.dart';
 
+/// Halaman Daftar.
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
 

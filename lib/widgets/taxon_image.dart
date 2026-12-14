@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Gambar spesies.
 class TaxonImage extends StatelessWidget {
   final String? url;
   final double height;
@@ -36,6 +37,7 @@ class TaxonImage extends StatelessWidget {
     );
   }
 
+  /// Gambar pengganti.
   Widget _placeholder(BuildContext context, IconData icon) {
     final scheme = Theme.of(context).colorScheme;
     return Container(

@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
 
+/// Membuka halaman Pengaturan untuk tes.
 Future<ThemeProvider> buka(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({});
   final theme = ThemeProvider();

@@ -3,6 +3,7 @@ import 'package:kepoalam_2005/data/journal_database.dart';
 import 'package:kepoalam_2005/models/journal_entry.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+/// Membuat jurnal contoh.
 JournalEntry entri(String uid, int taxonId) => JournalEntry(
       uid: uid,
       taxonId: taxonId,

@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:kepoalam_2005/providers/taxon_provider.dart';
 import 'package:kepoalam_2005/services/taxon_service.dart';
 
+/// Membuat provider dengan balasan server palsu.
 TaxonProvider buatProvider(http.Response Function() balasan) {
   return TaxonProvider(
     service: TaxonService(client: MockClient((_) async => balasan())),

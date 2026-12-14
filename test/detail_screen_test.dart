@@ -17,6 +17,7 @@ void main() {
     observationsCount: 48210,
   );
 
+  /// Membuat halaman detail untuk tes.
   Widget buatHalaman() => ChangeNotifierProvider(
         create: (_) => JournalProvider(
           MemoryJournalStore(),

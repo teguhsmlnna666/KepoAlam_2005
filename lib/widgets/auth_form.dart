@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../services/auth_service.dart';
 
+/// Formulir untuk masuk dan daftar.
 class AuthForm extends StatefulWidget {
   final bool isRegister;
   final VoidCallback onSwitchMode; // pindah Masuk <-> Daftar
@@ -35,6 +36,7 @@ class _AuthFormState extends State<AuthForm> {
     super.dispose();
   }
 
+  /// Mengirim data masuk atau daftar.
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final auth = context.read<AuthService>(); // dibaca sebelum await
@@ -58,6 +60,7 @@ class _AuthFormState extends State<AuthForm> {
     }
   }
 
+  /// Memeriksa isian email.
   String? _validateEmail(String? value) {
     final email = value?.trim() ?? '';
     if (email.isEmpty) return 'Email wajib diisi';
@@ -67,6 +70,7 @@ class _AuthFormState extends State<AuthForm> {
     return null;
   }
 
+  /// Memeriksa isian kata sandi.
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) return 'Password wajib diisi';
     if (widget.isRegister && value.length < 6) return 'Minimal 6 karakter';

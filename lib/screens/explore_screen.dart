@@ -6,6 +6,7 @@ import '../widgets/error_view.dart';
 import '../widgets/taxon_card.dart';
 import 'detail_screen.dart';
 
+/// Halaman Jelajah spesies.
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
@@ -56,6 +57,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  /// Kolom pencarian.
   Widget _buildSearchField(BuildContext context, ColorScheme scheme) {
     OutlineInputBorder border(Color color) => OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
@@ -82,6 +84,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  /// Pilihan kategori.
   Widget _buildChips(
     BuildContext context,
     TaxonProvider provider,
@@ -119,6 +122,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  /// Isi halaman sesuai keadaan data.
   Widget _buildBody(BuildContext context, TaxonProvider provider) {
     switch (provider.status) {
       case LoadStatus.loading:

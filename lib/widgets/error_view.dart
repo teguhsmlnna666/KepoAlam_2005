@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Tampilan pesan error dengan tombol coba lagi.
 class ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;

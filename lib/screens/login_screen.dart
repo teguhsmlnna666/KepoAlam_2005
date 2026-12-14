@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/auth_form.dart';
 import '../widgets/app_logo.dart';
 
+/// Halaman Masuk.
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 

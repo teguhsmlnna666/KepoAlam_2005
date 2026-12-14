@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/journal_provider.dart';
 
+/// Halaman utama dengan menu navigasi bawah.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -24,6 +25,7 @@ class _MainScreenState extends State<MainScreen> {
     SettingsScreen(),
   ];
 
+  /// Pindah ke tab yang dipilih.
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;

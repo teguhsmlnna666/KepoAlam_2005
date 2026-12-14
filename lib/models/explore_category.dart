@@ -1,3 +1,4 @@
+/// Satu pilihan kategori di halaman Jelajah.
 class ExploreCategory {
   final String label;
   final String? query;
@@ -6,6 +7,7 @@ class ExploreCategory {
   const ExploreCategory(this.label, {this.query, this.taxonId});
 }
 
+/// Daftar kategori yang tampil sebagai chip di halaman Jelajah.
 const List<ExploreCategory> kCategories = [
   ExploreCategory('Semua'),
   ExploreCategory('Burung', taxonId: 3),

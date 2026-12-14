@@ -3,8 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/journal_entry.dart';
 
-/// Kontrak penyimpanan jurnal. JournalProvider hanya mengenal kontrak ini,
-/// bukan SQLite secara langsung.
+/// Kontrak penyimpanan jurnal; JournalProvider hanya mengenal kontrak ini.
 abstract interface class JournalStore {
   Future<List<JournalEntry>> getAll(String uid);
   Future<void> insert(JournalEntry entry);
@@ -12,24 +11,22 @@ abstract interface class JournalStore {
   Future<void> delete(int id);
 }
 
-/// Implementasi JournalStore dengan SQLite (package sqflite).
+/// Penyimpanan jurnal ke database SQLite.
 class JournalDatabase implements JournalStore {
-  /// factory dan path dapat diganti dari luar, misalnya saat pengujian.
   JournalDatabase({DatabaseFactory? factory, this.path})
       : _factory = factory ?? databaseFactorySqflitePlugin;
 
   static const _table = 'journal';
 
-  /// Naikkan angka ini setiap kali struktur tabel berubah.
   static const _version = 1;
 
   final DatabaseFactory _factory;
   final String? path; // null = file kepoalam.db di folder database aplikasi
   Database? _db;
 
-  // Dibuka sekali saat pertama dibutuhkan, lalu dipakai ulang
   Future<Database> get _database async => _db ??= await _open();
 
+  /// Membuka database.
   Future<Database> _open() async {
     final dbPath =
         path ?? p.join(await _factory.getDatabasesPath(), 'kepoalam.db');
@@ -39,7 +36,7 @@ class JournalDatabase implements JournalStore {
     );
   }
 
-  // Dipanggil sekali ketika file database belum ada (instalasi baru)
+  /// Membuat tabel jurnal saat pertama kali.
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE $_table (
@@ -57,7 +54,7 @@ class JournalDatabase implements JournalStore {
     ''');
   }
 
-  // READ: jurnal milik satu pengguna, yang terbaru di atas
+  /// Mengambil semua jurnal milik satu pengguna.
   @override
   Future<List<JournalEntry>> getAll(String uid) async {
     final db = await _database;
@@ -70,7 +67,7 @@ class JournalDatabase implements JournalStore {
     return rows.map(JournalEntry.fromMap).toList();
   }
 
-  // CREATE: spesies yang sama untuk pengguna yang sama diabaikan (tidak ganda)
+  /// Menyimpan jurnal baru.
   @override
   Future<void> insert(JournalEntry entry) async {
     final db = await _database;
@@ -81,20 +78,21 @@ class JournalDatabase implements JournalStore {
     );
   }
 
-  // UPDATE: ubah catatan satu baris
+  /// Mengubah catatan jurnal.
   @override
   Future<void> updateNote(int id, String note) async {
     final db = await _database;
     await db.update(_table, {'note': note}, where: 'id = ?', whereArgs: [id]);
   }
 
-  // DELETE: satu baris berdasarkan id
+  /// Menghapus jurnal.
   @override
   Future<void> delete(int id) async {
     final db = await _database;
     await db.delete(_table, where: 'id = ?', whereArgs: [id]);
   }
 
+  /// Menutup database.
   Future<void> close() async {
     await _db?.close();
     _db = null;

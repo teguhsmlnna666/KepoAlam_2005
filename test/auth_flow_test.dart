@@ -5,6 +5,7 @@ import 'package:kepoalam_2005/services/auth_service.dart';
 
 import 'fakes.dart';
 
+/// Membuka aplikasi untuk tes.
 Future<void> bukaAplikasi(WidgetTester tester) async {
   await tester.pumpWidget(
     KepoAlamApp(
@@ -16,6 +17,7 @@ Future<void> bukaAplikasi(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 100));
 }
 
+/// Mengisi form lalu menekan Masuk.
 Future<void> isiDanTekanMasuk(
   WidgetTester tester,
   String email,

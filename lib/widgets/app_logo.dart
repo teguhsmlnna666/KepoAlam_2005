@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Logo KepoAlam dari aset lokal (assets/images/logo.png).
+/// Logo KepoAlam.
 class AppLogo extends StatelessWidget {
   final double size;
 

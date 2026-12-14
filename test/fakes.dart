@@ -4,8 +4,7 @@ import 'package:kepoalam_2005/services/auth_service.dart';
 import 'package:kepoalam_2005/data/journal_database.dart';
 import 'package:kepoalam_2005/models/journal_entry.dart';
 
-/// Pengganti AuthService untuk tes: tanpa Firebase dan tanpa internet.
-/// Password yang benar: "benar123".
+/// Akun palsu untuk tes, tanpa Firebase.
 class FakeAuthService implements AuthService {
   FakeAuthService({String? initialEmail}) : _email = initialEmail;
 
@@ -46,7 +45,7 @@ class FakeAuthService implements AuthService {
   }
 }
 
-/// Pengganti JournalStore untuk tes: data di memori, tanpa SQLite.
+/// Penyimpanan jurnal palsu untuk tes, tanpa SQLite.
 class MemoryJournalStore implements JournalStore {
   final List<JournalEntry> _rows = [];
   int _nextId = 1;
